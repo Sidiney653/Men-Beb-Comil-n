@@ -20,15 +20,22 @@ function updateOfferDate() {
 updateOfferDate();
 addEventListener('pageshow', updateOfferDate);
 
-let seenOffer = false;
 function sync() {
   const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   progress.style.width = Math.min(100, scrollY / max * 100) + '%';
-  if (scrollY > 400 && offer.getBoundingClientRect().top < innerHeight * .75) seenOffer = true;
-  sticky.classList.toggle('show', seenOffer && scrollY > 400);
+
+  // Keep the purchase shortcut visible only while the offer card is still ahead.
+  const viewportBottom = window.visualViewport
+    ? window.visualViewport.height + window.visualViewport.offsetTop
+    : innerHeight;
+  const showPurchase = scrollY >= 80 && offer.getBoundingClientRect().top >= viewportBottom;
+  sticky.hidden = !showPurchase;
+  sticky.classList.toggle('show', showPurchase);
 }
 addEventListener('scroll', sync, {passive:true});
 addEventListener('resize', sync);
+window.visualViewport?.addEventListener('resize', sync);
+addEventListener('pageshow', sync);
 sync();
 document.querySelectorAll('.faq-question').forEach(button => {
   button.addEventListener('click', () => {

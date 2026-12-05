@@ -200,3 +200,6 @@ picture { display: contents; }
   .depoimentos { padding-inline: var(--px); }
   .stick { max-width: 620px; }
 }
+
+/* Do not display or focus the floating offer while hidden. */
+.stick[hidden] { display: none; }
